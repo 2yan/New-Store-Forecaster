@@ -1,0 +1,33 @@
+stages:
+  - test
+  - build
+  - deploy
+
+test_function:
+  stage: test
+  image: python:3.9
+  script:
+    - pip install -r requirements.txt
+    - pytest
+
+build_package:
+  stage: build
+  image: python:3.9
+  before_script:
+    - apt-get update && apt-get install -y zip
+  script:
+    - zip -r function.zip .
+  artifacts:
+    paths:
+      - function.zip
+
+deploy_function:
+  stage: deploy
+  image: python:3.9
+  script:
+    - pip install awscli==1.18.69 # Example version pinning
+    - aws --version # Just to check the installation
+    - echo "Deploying to AWS Lambda"
+    - aws lambda update-function-code --function-name new_store_forecaster --zip-file fileb://function.zip
+  only:
+    - master
