@@ -5,17 +5,18 @@ import boto3
 import json
 import pandas as pd
 from datetime import datetime
+import config
 
 
 class NewStoreProcessor:
     def __init__(self):
 
-        self.new_store_schedule_table = 'DATABASE.SCHEMA.new_store_schedule'
-        self.output_table = 'DATABASE.SCHEMA.report_targets_raw'
-        self.check_target_table = 'DATABASE.SCHEMA.report_targets_raw'
-        self.store_table = 'DATABASE.SCHEMA.store_data'
-        self.new_store_status_table = 'DATABASE.SCHEMA.new_store_status_accounts'
-        self.sales_table = 'DATABASE.SCHEMA.sales_data'
+        self.new_store_schedule_table = config.get_table_name('new_store_schedule')
+        self.output_table = config.get_table_name('store_targets')
+        self.check_target_table = config.get_table_name('store_targets')
+        self.store_table = config.get_table_name('store_data')
+        self.new_store_status_table = config.get_table_name('new_store_status_accounts')
+        self.sales_table = config.get_table_name('policy_data')
         
         
     def initalize(self):

@@ -1,6 +1,7 @@
 import HolidayClasses
 import snow
 import pandas as pd
+import config
 
 start_date = '2011-01-01'
 end_date = '2029-12-31'
@@ -48,7 +49,7 @@ def tag_dates(dates):
     return results
 
 
-# snow.do_sql("""create table if not exists DATABASE.SCHEMA.target_sales_dates
+# snow.do_sql("""create table if not exists """ + config.get_table_name('target_sales_dates') + """
 #             ("DATE" date, holiday varchar, is_weekend varchar, weekday_name varchar, sales_day int)
 #             """)
 
@@ -56,7 +57,7 @@ def tag_dates(dates):
 dates = get_dates(start_date, end_date)
 results = tag_dates(dates)
 
-snow.write_to_table('DATABASE.SCHEMA.target_sales_dates', results, mode='replace')
+snow.write_to_table(config.get_table_name('target_sales_dates'), results, mode='replace')
 
 
 

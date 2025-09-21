@@ -6,11 +6,12 @@ Created on Thu Feb 22 12:09:40 2024
 @author: ryan
 """
 import snow
+import config
 
 def create_targets_table():
     
     create_query = """
- CREATE TABLE IF NOT EXISTS DATABASE.SCHEMA.test_store_targets (
+ CREATE TABLE IF NOT EXISTS """ + config.get_test_table_name('store_targets') + """ (
      date BIGINT,
      store_id VARCHAR(36),
      report_store_id VARCHAR(36),
@@ -22,7 +23,7 @@ def create_targets_table():
  snow.do_sql(create_query)
 
  insert_query = """
- INSERT INTO DATABASE.SCHEMA.test_store_targets (date, store_id, report_store_id, forecast_type_id, target)
+ INSERT INTO """ + config.get_test_table_name('store_targets') + """ (date, store_id, report_store_id, forecast_type_id, target)
  VALUES
  (1715817600000, 'BAD8E45B-5B16-E711-AFED-00188B3FB15C', 'BAD8E45B-5B16-E711-AFED-00188B3FB15C', 1, 2352.99),
  (1718841600000, 'BAD8E45B-5B16-E711-AFED-00188B3FB15C', 'BAD8E45B-5B16-E711-AFED-00188B3FB15C', 1, 2844.05),
@@ -32,5 +33,5 @@ def create_targets_table():
  """
 
  snow.do_sql(insert_query)
- lf.store_targets_table = 'DATABASE.SCHEMA.test_store_targets'
+ lf.store_targets_table = config.get_test_table_name('store_targets')
  

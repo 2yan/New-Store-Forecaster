@@ -14,6 +14,7 @@ import numpy as np
 import threading
 import requests
 import warnings
+import config
 warnings.filterwarnings("ignore")
 
 warnings.filterwarnings("ignore", message="pandas only supports SQLAlchemy connectable")
@@ -21,12 +22,12 @@ warnings.filterwarnings("ignore", message="pandas only supports SQLAlchemy conne
 # Your script's code goes here
 
 
-account = 'YOUR_ACCOUNT'
+account = config.DATABASE_CONFIG['account']
 role = 'YOUR_ROLE'
-warehouse = 'YOUR_WAREHOUSE'
+warehouse = config.DATABASE_CONFIG['warehouse']
     
 def get_creds():
-    endpoint = 'YOUR_CREDENTIALS_ENDPOINT'
+    endpoint = config.DATABASE_CONFIG['credentials_endpoint']
     response = requests.get(endpoint, params={'key': 'YOUR_KEY', 'password':'YOUR_PASSWORD'})
     if response.status_code == 200:
         return response.json()
@@ -52,7 +53,7 @@ def get_engine(role):
     )
     
     ctx = snowflake.connector.connect(
-        user= 'YOUR_USER',
+        user= config.DATABASE_CONFIG['user'],
         account=account,
         role = role,
         private_key = pkb
@@ -90,7 +91,7 @@ def read_sql(query,role = role, warehouse = warehouse, use_cache = False):
 
 def show_tables():
     tables = read_sql('Show Tables ')
-    tables = tables[tables['database_name'] == 'YOUR_DATABASE']
+    tables = tables[tables['database_name'] == config.DATABASE_CONFIG['database']]
     return tables
 
 

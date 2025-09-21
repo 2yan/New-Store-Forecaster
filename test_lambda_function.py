@@ -13,16 +13,17 @@ from lambda_function import NewStoreProcessor
 import pytest
 import pandas as pd
 from datetime import datetime
+import config
 
 current_year = datetime.today().year
 
 def get_new_store_processor():
     r = NewStoreProcessor()
-    r.store_table = 'DATABASE.SCHEMA.test_new_store_target_maker_store'
-    r.check_target_table  = 'DATABASE.SCHEMA.test_forecast_table'
-    r.output_table = 'DATABASE.SCHEMA.test_forecast_table'
-    r.new_store_status_table = 'DATABASE.SCHEMA.test_new_store_status_accounts'
-    r.sales_table = 'DATABASE.SCHEMA.test_new_store_target_maker_policy'
+    r.store_table = config.get_test_table_name('store_data')
+    r.check_target_table  = config.get_test_table_name('store_targets')
+    r.output_table = config.get_test_table_name('store_targets')
+    r.new_store_status_table = config.get_test_table_name('new_store_status_accounts')
+    r.sales_table = config.get_test_table_name('policy_data')
     r.initalize()
     return r
 

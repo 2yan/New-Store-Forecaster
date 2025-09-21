@@ -7,12 +7,13 @@ Created on Thu Feb 22 12:09:40 2024
 """
 import snow
 from datetime import datetime
+import config
 current_year = datetime.today().year
 
 
 def create_fh_table():
     create_query = """
-    CREATE TABLE IF NOT EXISTS DATABASE.SCHEMA.test_new_store_target_maker_store (
+    CREATE TABLE IF NOT EXISTS """ + config.get_test_table_name('store_data') + """ (
         store_id varchar(20) PRIMARY KEY,
         forecast_type_desc VARCHAR(255), 
         report_store_id VARCHAR(255),
@@ -83,7 +84,7 @@ def create_forecast_table():
     
 def create_status_table():
     create_query = """
-    CREATE TABLE IF NOT EXISTS DATABASE.SCHEMA.test_new_store_status_accounts(
+    CREATE TABLE IF NOT EXISTS """ + config.get_test_table_name('new_store_status_accounts') + """ (
         store_id VARCHAR(36),
         first_appointment_date date
     );
@@ -105,7 +106,7 @@ def create_status_table():
     
 def create_sales_table():
     create_query = """
-    CREATE TABLE IF NOT EXISTS DATABASE.SCHEMA.test_new_store_target_maker_policy (
+    CREATE TABLE IF NOT EXISTS """ + config.get_test_table_name('policy_data') + """ (
         report_store_id VARCHAR(36),
         sales_date date,
         sales_type VARCHAR(36)
