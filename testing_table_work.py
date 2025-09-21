@@ -15,7 +15,7 @@ def create_fh_table():
     create_query = """
     CREATE TABLE IF NOT EXISTS """ + config.get_test_table_name('store_data') + """ (
         store_id varchar(20) PRIMARY KEY,
-        forecast_type_desc VARCHAR(255), 
+        store_grouping_desc VARCHAR(255), 
         report_store_id VARCHAR(255),
         first_sale_date DATE,
         yearly_estimate_total INT,
@@ -30,7 +30,7 @@ def create_fh_table():
     insert_query = f"""
     INSERT INTO DATABASE.SCHEMA.test_new_store_target_maker_store (
         store_id, 
-        forecast_type_desc, 
+        store_grouping_desc, 
         report_store_id, 
         first_sale_date, 
         yearly_estimate_total,
@@ -57,7 +57,7 @@ def create_forecast_table():
         date date,
         store_id VARCHAR(36),
         report_store_id VARCHAR(36),
-        forecast_type_id INT,
+        store_grouping_id INT,
         propensity DECIMAL(10, 4),
         yearly_estimate_total DECIMAL(10, 2),
         yearly_estimate_pct DECIMAL(5, 4),
@@ -71,7 +71,7 @@ def create_forecast_table():
     
     insert_query = f"""
     INSERT INTO DATABASE.SCHEMA.test_forecast_table (
-        date, store_id, report_store_id, forecast_type_id, propensity, 
+        date, store_id, report_store_id, store_grouping_id, propensity, 
         yearly_estimate_total, yearly_estimate_pct, target, month_diff, first_sale_date)
     VALUES
         ('{current_year}-2-1', 'test_store_009', 'test_store_009', 1, 0.0471, 818251.00, 0.85, 2729.87, 1, '2023-1-1'),

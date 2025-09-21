@@ -54,8 +54,8 @@ class NewStoreProcessor:
         and year(forecast.DATE) = {current_year}
         WHERE forecast.STORE_ID IS NULL
         and st.yearly_estimate_total is not null
-        and lower(st.forecast_type_desc) like '%new_store%'
-        and lower(st.forecast_type_desc) not like '%lost%'
+        and lower(st.store_grouping_desc) like '%new_store%'
+        and lower(st.store_grouping_desc) not like '%lost%'
         and st.store_id = st.report_store_id
         and st.contract_model_cur_name is not null
         
@@ -201,7 +201,7 @@ class NewStoreProcessor:
             data = data[data['date'].dt.year == pd.to_datetime('today').year]
             data['store_id'] = store_id
             data['start_date'] = start_date
-            data['forecast_type_id'] = 1
+            data['store_grouping_id'] = 1
             
             data['age_days'] = data['age_days'].fillna(-1)          #Need to clean this up.  Snowflake is complaining about non numeric NAs
             

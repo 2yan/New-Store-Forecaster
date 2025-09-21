@@ -15,7 +15,7 @@ def create_targets_table():
      date BIGINT,
      store_id VARCHAR(36),
      report_store_id VARCHAR(36),
-     forecast_type_id INT,
+     store_grouping_id INT,
      target DECIMAL(10, 2)
  );
  """
@@ -23,7 +23,7 @@ def create_targets_table():
  snow.do_sql(create_query)
 
  insert_query = """
- INSERT INTO """ + config.get_test_table_name('store_targets') + """ (date, store_id, report_store_id, forecast_type_id, target)
+ INSERT INTO """ + config.get_test_table_name('store_targets') + """ (date, store_id, report_store_id, store_grouping_id, target)
  VALUES
  (1715817600000, 'test_store_001', 'test_store_001', 1, 2352.99),
  (1718841600000, 'test_store_001', 'test_store_001', 1, 2844.05),
